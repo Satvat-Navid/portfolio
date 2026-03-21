@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Satwat Navid | Projects</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "bg-primary": "#05070d",
+              "bg-secondary": "#0b0f19",
+              "accent-cyan": "#00f5ff",
+              "accent-purple": "#a78bfa",
+              "accent-green": "#22ff88",
+              "text-primary": "#e6edf3",
+              "text-secondary": "#9aa4b2",
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk", "Inter", "sans-serif"],
+              "body": ["Inter", "sans-serif"],
+              "mono": ["'JetBrains Mono'", "monospace"]
+            },
+            borderRadius: {
+              "DEFAULT": "0.25rem",
+              "lg": "0.5rem",
+              "xl": "1.125rem",
+              "full": "9999px"
+            },
+          },
+        },
+      }
+    </script>
+<style>
+      :root {
+        --bg-primary: #05070d;
+        --glass: rgba(255, 255, 255, 0.06);
+        --glass-strong: rgba(255, 255, 255, 0.1);
+        --border-glass: rgba(255, 255, 255, 0.12);
+        --accent-cyan: #00f5ff;
+        --accent-purple: #a78bfa;
+        --accent-green: #22ff88;
+      }
+
+      body {
+        background-color: var(--bg-primary);
+        color: #e6edf3;
+      }
+
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+
+      .glass-card {
+        background: var(--glass);
+        backdrop-filter: blur(20px);
+        border: 1px solid var(--border-glass);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .glass-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.05),
+          transparent
+        );
+        transition: 0.5s;
+      }
+
+      .glass-card:hover::before {
+        left: 100%;
+      }
+
+      .glass-card:hover {
+        transform: translateY(-8px) scale(1.02);
+        background: var(--glass-strong);
+        border-color: rgba(0, 245, 255, 0.3);
+        box-shadow: 0 0 30px rgba(0, 245, 255, 0.15);
+      }
+
+      .terminal-glow {
+        text-shadow: 0 0 15px rgba(0, 245, 255, 0.5);
+      }
+
+      @keyframes neon-pulse {
+        0%, 100% { opacity: 0.8; filter: brightness(1); }
+        50% { opacity: 1; filter: brightness(1.2); }
+      }
+      .neon-pulse {
+        animation: neon-pulse 2s infinite ease-in-out;
+      }
+    </style>
+</head>
+<body class="font-body selection:bg-accent-cyan/30 selection:text-white min-h-screen flex flex-col">
+<!-- TopAppBar (Matched with SCREEN_49) -->
+<header class="fixed top-0 w-full z-50 bg-bg-primary/60 backdrop-blur-[20px] border-b border-white/10">
+<div class="flex justify-between items-center px-6 py-4 w-full max-w-screen-2xl mx-auto">
+<div class="font-mono text-accent-green text-sm font-medium tracking-tight">satwat@portfolio:~$</div>
+<nav class="hidden md:flex gap-8 items-center">
+<a class="font-headline tracking-tight text-xs uppercase font-bold text-text-secondary hover:text-accent-cyan transition-colors" href="#">&gt; home</a>
+<a class="font-headline tracking-tight text-xs uppercase font-bold text-text-secondary hover:text-accent-cyan transition-colors" href="#">&gt; about</a>
+<a class="font-headline tracking-tight text-xs uppercase font-bold text-accent-cyan border-b-2 border-accent-cyan pb-1" href="#">&gt; projects</a>
+<a class="font-headline tracking-tight text-xs uppercase font-bold text-text-secondary hover:text-accent-cyan transition-colors" href="#">&gt; contact</a>
+</nav>
+<div class="flex items-center gap-4">
+<span class="hidden md:block font-mono text-xs text-accent-purple opacity-60">ls projects</span>
+<button class="bg-accent-cyan text-bg-primary px-5 py-2 rounded-lg font-headline text-xs uppercase font-bold hover:shadow-[0_0_20px_rgba(0,245,255,0.4)] transition-all duration-300 transform active:scale-95">
+                    Resume
+                </button>
+</div>
+</div>
+</header>
+<main class="flex-grow pt-32 pb-20 px-6 max-w-screen-xl mx-auto w-full relative z-10">
+<!-- Terminal Header Section -->
+<section class="mb-16">
+<div class="flex items-center space-x-3 mb-6">
+<div class="h-2.5 w-2.5 rounded-full bg-[#ff5f56]"></div>
+<div class="h-2.5 w-2.5 rounded-full bg-[#ffbd2e]"></div>
+<div class="h-2.5 w-2.5 rounded-full bg-accent-green"></div>
+</div>
+<h1 class="font-headline text-5xl md:text-7xl font-bold tracking-tight mb-4 text-white terminal-glow">
+                &gt; ls projects <span class="text-text-secondary/30 font-mono text-2xl md:text-4xl">--filter=featured</span>
+</h1>
+<p class="text-text-secondary max-w-2xl text-lg font-light leading-relaxed">
+                A curated execution of digital architectures, focusing on distributed systems, AI engineering, and high-performance production pipelines.
+            </p>
+</section>
+<!-- Projects Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Project Card 1: Gyan-Dhwani -->
+<div class="glass-card p-8 flex flex-col h-full rounded-xl">
+<div class="flex justify-between items-start mb-6">
+<span class="material-symbols-outlined text-accent-cyan text-3xl" data-icon="record_voice_over">record_voice_over</span>
+<div class="flex space-x-3">
+<a class="text-text-secondary/60 hover:text-accent-cyan transition-colors" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="trophy">trophy</span>
+</a>
+<a class="text-text-secondary/60 hover:text-accent-cyan transition-colors" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="code">code</span>
+</a>
+</div>
+</div>
+<h3 class="font-headline text-2xl font-bold text-white mb-3">Gyan-Dhwani</h3>
+<p class="text-text-secondary text-sm mb-4 leading-relaxed">
+                    Voice-First AI Telephony connecting rural users via phone calls. Achieved 2–4s latency and secured 2nd place at Anveshana.
+                </p>
+<div class="mb-8 font-mono text-[11px] text-accent-green/80">
+<span class="block">LATENCY: 2.0-4.0s</span>
+<span class="block">DEPLOY_MODE: Asterisk/VoIP</span>
+</div>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="px-3 py-1 rounded-full bg-white/5 text-[10px] font-mono uppercase tracking-wider text-accent-purple border border-white/5">Python</span>
+<span class="px-3 py-1 rounded-full bg-white/5 text-[10px] font-mono uppercase tracking-wider text-accent-purple border border-white/5">VoIP</span>
+<span class="px-3 py-1 rounded-full bg-white/5 text-[10px] font-mono uppercase tracking-wider text-accent-purple border border-white/5">STT</span>
+</div>
+<div class="mt-auto pt-6 border-t border-white/10">
+<button class="w-full py-3 rounded-lg border border-white/10 font-mono text-[10px] uppercase tracking-[0.2em] text-text-secondary hover:text-accent-cyan hover:border-accent-cyan/40 hover:bg-accent-cyan/5 transition-all">
+                        Inspect Node [01]
+                    </button>
+</div>
+</div>
+<!-- Project Card 2: AKGEC Bot -->
+<div class="glass-card p-8 flex flex-col h-full rounded-xl">
+<div class="flex justify-between items-start mb-6">
+<span class="material-symbols-outlined text-accent-cyan text-3xl" data-icon="smart_toy">smart_toy</span>
+<div class="flex space-x-3">
+<a class="text-text-secondary/60 hover:text-accent-cyan transition-colors" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="open_in_new">open_in_new</span>
+</a>
+</div>
+</div>
+<h3 class="font-headline text-2xl font-bold text-white mb-3">AKGEC Bot</h3>
+<p class="text-text-secondary text-sm mb-4 leading-relaxed">
+                    Production-grade RAG chatbot for information retrieval. Reduced hallucinations from 40% to &lt;10% and optimized TTFT to 800ms.
+                </p>
+<div class="mb-8 font-mono text-[11px] text-accent-green/80">
+<span class="block">TTFT: 800ms</span>
+<span class="block">ACCURACY_GAIN: +30%</span>
+</div>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="px-3 py-1 rounded-full bg-white/5 text-[10px] font-mono uppercase tracking-wider text-accent-purple border border-white/5">FastAPI</span>
+<span class="px-3 py-1 rounded-full bg-white/5 text-[10px] font-mono uppercase tracking-wider text-accent-purple border border-white/5">LangChain</span>
+<span class="px-3 py-1 rounded-full bg-white/5 text-[10px] font-mono uppercase tracking-wider text-accent-purple border border-white/5">Vector DB</span>
+</div>
+<div class="mt-auto pt-6 border-t border-white/10">
+<button class="w-full py-3 rounded-lg border border-white/10 font-mono text-[10px] uppercase tracking-[0.2em] text-text-secondary hover:text-accent-cyan hover:border-accent-cyan/40 hover:bg-accent-cyan/5 transition-all">
+                        Launch Proto [02]
+                    </button>
+</div>
+</div>
+<!-- Project Card 3: Digit Scanner -->
+<div class="glass-card p-8 flex flex-col h-full rounded-xl">
+<div class="flex justify-between items-start mb-6">
+<span class="material-symbols-outlined text-accent-cyan text-3xl" data-icon="grid_view">grid_view</span>
+<div class="flex space-x-3">
+<a class="text-text-secondary/60 hover:text-accent-cyan transition-colors" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="terminal">terminal</span>
+</a>
+</div>
+</div>
+<h3 class="font-headline text-2xl font-bold text-white mb-3">Digit Scanner</h3>
+<p class="text-text-secondary text-sm mb-4 leading-relaxed">
+                    Custom neural network built from scratch using NumPy. Implemented backpropagation and Leaky ReLU for 99.77% accuracy.
+                </p>
+<div class="mb-8 font-mono text-[11px] text-accent-green/80">
+<span class="block">ACCURACY: 99.77%</span>
+<span class="block">ENGINE: NumPy-Native</span>
+</div>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="px-3 py-1 rounded-full bg-white/5 text-[10px] font-mono uppercase tracking-wider text-accent-purple border border-white/5">NumPy</span>
+<span class="px-3 py-1 rounded-full bg-white/5 text-[10px] font-mono uppercase tracking-wider text-accent-purple border border-white/5">Deep Learning</span>
+</div>
+<div class="mt-auto pt-6 border-t border-white/10">
+<button class="w-full py-3 rounded-lg border border-white/10 font-mono text-[10px] uppercase tracking-[0.2em] text-text-secondary hover:text-accent-cyan hover:border-accent-cyan/40 hover:bg-accent-cyan/5 transition-all">
+                        View Matrix [03]
+                    </button>
+</div>
+</div>
+<!-- Project Card 4: Linux AI Server -->
+<div class="glass-card p-8 flex flex-col h-full rounded-xl">
+<div class="flex justify-between items-start mb-6">
+<span class="material-symbols-outlined text-accent-cyan text-3xl" data-icon="dns">dns</span>
+<div class="flex space-x-3">
+<span class="material-symbols-outlined text-text-secondary/40 text-xl" data-icon="settings_ethernet">settings_ethernet</span>
+</div>
+</div>
+<h3 class="font-headline text-2xl font-bold text-white mb-3">Linux AI Server</h3>
+<p class="text-text-secondary text-sm mb-4 leading-relaxed">
+                    Bare-metal AI infrastructure hosted on 2GB RAM. Bypassed CGNAT with Cloudflare Tunnels and automated via Bash.
+                </p>
+<div class="mb-8 font-mono text-[11px] text-accent-green/80">
+<span class="block">SERVICES: 3_LIVE</span>
+<span class="block">ENV: Ubuntu/Debian</span>
+</div>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="px-3 py-1 rounded-full bg-white/5 text-[10px] font-mono uppercase tracking-wider text-accent-purple border border-white/5">Linux</span>
+<span class="px-3 py-1 rounded-full bg-white/5 text-[10px] font-mono uppercase tracking-wider text-accent-purple border border-white/5">Nginx</span>
+<span class="px-3 py-1 rounded-full bg-white/5 text-[10px] font-mono uppercase tracking-wider text-accent-purple border border-white/5">DevOps</span>
+</div>
+<div class="mt-auto pt-6 border-t border-white/10">
+<button class="w-full py-3 rounded-lg border border-white/10 font-mono text-[10px] uppercase tracking-[0.2em] text-text-secondary hover:text-accent-cyan hover:border-accent-cyan/40 hover:bg-accent-cyan/5 transition-all">
+                        Server Status [04]
+                    </button>
+</div>
+</div>
+<!-- Project Card 5 (Empty/Placeholder) -->
+<div class="glass-card border-dashed border-white/20 p-8 flex flex-col items-center justify-center h-full rounded-xl group cursor-pointer hover:border-accent-cyan/40 min-h-[400px]">
+<div class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center mb-4 group-hover:bg-accent-cyan/10 transition-colors">
+<span class="material-symbols-outlined text-text-secondary/40 group-hover:text-accent-cyan" data-icon="add">add</span>
+</div>
+<span class="font-mono text-[10px] uppercase tracking-[0.2em] text-text-secondary/50 group-hover:text-accent-cyan/80">Initialize Next Project</span>
+</div>
+</div>
+</main>
+<!-- Footer (Matched with SCREEN_49) -->
+<footer class="w-full py-10 mt-auto bg-bg-primary/40 backdrop-blur-[10px] border-t border-white/5 relative z-10">
+<div class="flex flex-col md:flex-row justify-between items-center px-12 w-full max-w-screen-2xl mx-auto gap-6">
+<div class="font-mono text-[10px] tracking-[0.2em] uppercase text-text-secondary/60">
+                UPTIME: 99.9% | STATUS: OPTIMAL | KERNEL: V2.4.0-LUMINESCENT
+            </div>
+<div class="flex gap-10">
+<a class="font-mono text-[10px] tracking-[0.2em] uppercase text-text-secondary/50 hover:text-accent-green transition-colors duration-300" href="#">GITHUB</a>
+<a class="font-mono text-[10px] tracking-[0.2em] uppercase text-text-secondary/50 hover:text-accent-green transition-colors duration-300" href="#">LINKEDIN</a>
+<a class="font-mono text-[10px] tracking-[0.2em] uppercase text-text-secondary/50 hover:text-accent-green transition-colors duration-300" href="#">DOCS</a>
+</div>
+</div>
+</footer>
+<!-- Holographic Ambient Elements -->
+<div class="fixed top-[-10%] right-[-10%] w-[600px] h-[600px] bg-accent-cyan/5 rounded-full blur-[140px] pointer-events-none z-0"></div>
+<div class="fixed bottom-[-10%] left-[-10%] w-[500px] h-[500px] bg-accent-purple/10 rounded-full blur-[120px] pointer-events-none z-0"></div>
+<div class="fixed top-[40%] left-[20%] w-[300px] h-[300px] bg-accent-green/5 rounded-full blur-[100px] pointer-events-none z-0"></div>
+</body></html>
