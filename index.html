@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Satvat Navid — AI Engineer</title></head><body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="load">Entering…</div><div id="tip"></div>
+<div id="hud"><button class="btn" id="autoBtn" aria-pressed="false">▶ Autopilot</button><span id="score"></span></div>
+<button id="fsBtn" class="btn" type="button">⛶ Fullscreen</button>
+<div id="toast" role="status" aria-live="polite"></div><div id="screens"></div>
+<div id="screenbar"><span id="barUrl"></span><a class="btn" id="barOpen" target="_blank" rel="noopener">Open ↗</a><button class="btn" id="barPlay" type="button">Interact</button></div>
+<nav aria-label="Sections"><a href="#hero" data-go="0">SN</a><span style="display:contents">
+<a href="#about" data-go="1">About</a><a href="#skills" data-go="2">Skills</a><a href="#p1" data-go="3">Projects</a><a href="#experience" data-go="9">Experience</a><a href="#contact" data-go="10">Contact</a></span></nav>
+<main>
+<!-- TODO: replace the Live/Code hrefs below with the exact project URLs -->
+<section class="panel" id="hero"><div class="eye">AI Engineer · GenAI · Linux Infrastructure</div><h1>Satvat Navid</h1>
+<p>AI engineering undergraduate who builds production-ready AI systems — RAG and LLM pipelines, deep learning from first principles — and runs the self-hosted servers behind them.</p>
+<a class="btn" href="#about" data-go="1">Begin the journey</a><br><span class="cue">scroll ↓ · or let autopilot drive</span></section>
+
+<section class="panel" id="about"><div class="eye">01 · About</div><h2>Systems from vector search to bare metal</h2>
+<p>B.Tech student in Computer Science &amp; Engineering (AI and ML) at Ajay Kumar Garg Engineering College, Ghaziabad, graduating May 2027.</p>
+<p>Strong foundation in Python, LangChain and automation. I’m looking for an AI Engineer role where I can build efficient, scalable intelligent systems.</p>
+<p class="m">Coursework: Machine Learning, AI, Deep Learning, Data Structures, Algorithms, Operating Systems, DBMS, Cloud Computing.</p></section>
+
+<section class="panel" id="skills"><div class="eye">02 · Skills — click the orbiting nodes to collect them</div><h2>Four orbits of tooling</h2>
+<h3>Languages</h3><div class="tags"><span>Python</span><span>FastAPI</span><span>NumPy</span><span>Pandas</span><span>SQL</span><span>C++</span><span>Bash</span></div>
+<h3>GenAI &amp; LLMs</h3><div class="tags"><span>LangChain</span><span>RAG pipelines</span><span>Pinecone</span><span>Groq LPU</span><span>Agentic workflows</span></div>
+<h3>Deep Learning</h3><div class="tags"><span>TensorFlow</span><span>Keras</span><span>Computer Vision</span><span>NLP</span></div>
+<h3>Infrastructure &amp; Tools</h3><div class="tags"><span>Linux</span><span>Docker</span><span>Nginx</span><span>Cloudflare Tunnels</span><span>Asterisk (VoIP)</span><span>Redis</span></div></section>
+
+<section class="panel" id="p1"><div class="eye">03 · Project · Aug – Dec 2025</div><h2>Bare-Metal Linux Home Server</h2>
+<p><b>Problem:</b> host live services from a home connection behind CGNAT, on legacy hardware.</p>
+<p><b>Solution:</b> a headless Ubuntu server on an Intel Atom (2 GB RAM) hosting 3+ live web services, with ports 80/8088/22 secured through Cloudflare Tunnels and IPv6 DDNS. Health checks and DNS updates run on Bash + Cron.</p>
+<div class="tags"><span>Ubuntu Server</span><span>Nginx</span><span>Bash</span><span>Cloudflare</span></div>
+<a class="btn" href="https://sn.satvat.pro" target="_blank" rel="noopener">Live</a><a class="btn" href="https://github.com/Satvat-Navid" target="_blank" rel="noopener">Code</a></section>
+
+<section class="panel" id="p2"><div class="eye">03 · Project · Sep – Nov 2025</div><h2>Digit Scanner (Observer)</h2>
+<p><b>Problem:</b> understand deep learning internals without hiding behind frameworks.</p>
+<p><b>Solution:</b> a [784, 128, 64, 10] neural network built from scratch in NumPy — vectorized backpropagation, He initialization, Leaky ReLU — reaching 99.77% train and 97.61% test accuracy on MNIST. Served by a FastAPI backend using a custom .npz model format.</p>
+<div class="tags"><span>Python</span><span>NumPy</span><span>FastAPI</span><span>Linear Algebra</span></div>
+<a class="btn" href="https://ann.satvat.pro" target="_blank" rel="noopener">Live</a><a class="btn" href="https://github.com/Satvat-Navid" target="_blank" rel="noopener">Code</a></section>
+
+<section class="panel" id="p3"><div class="eye">03 · Project · Jun – Jul 2025</div><h2>Intelligent Campus Assistant (AKGEC Bot)</h2>
+<p><b>Problem:</b> answers were buried in unstructured college documents.</p>
+<p><b>Solution:</b> a RAG chatbot that retrieves from those documents. Groq inference cut time-to-first-token from 2 s to 800 ms, and a ReAct agent with memory reduced hallucinations from 40% to under 10%.</p>
+<div class="tags"><span>LangChain</span><span>Pinecone</span><span>FastAPI</span><span>Groq</span></div>
+<a class="btn" href="https://chat.satvat.pro" target="_blank" rel="noopener">Live</a><a class="btn" href="https://github.com/Satvat-Navid" target="_blank" rel="noopener">Code</a></section>
+
+<section class="panel" id="experience"><div class="eye">04 · Experience &amp; Achievements</div><h2>The timeline</h2>
+<h3>AI Intern — NoCapCode · Feb 2026 – Present</h3><p>Engineered a RAG chatbot for a service-based architecture to automate query resolution; added a local Redis cache to speed up retrieval.</p>
+<h3>Head, Machine Learning Centre of Excellence — AKGEC</h3><p>Leads technical initiatives and guides student members; organized GenAI and Data Science workshops mentoring 50+ students.</p>
+<h3>Recognition</h3><ul><li>Finalist (2nd position), Anveshana Science &amp; Engineering Competition — Agastya International Foundation, Feb 2026</li><li>Data Science and Machine Learning Bootcamp — Udemy, Dec 2025</li></ul></section>
+
+<section class="panel" id="contact"><div class="eye">05 · Contact</div><h2>Let’s build something</h2>
+<p>Open to AI Engineer roles. Ghaziabad, Uttar Pradesh, India.</p>
+<a class="btn" href="mailto:satvatnavid@gmail.com">satvatnavid@gmail.com</a><a class="btn" href="tel:+919105697891">Call</a><br>
+<a class="btn" href="https://github.com/Satvat-Navid" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://linkedin.com/in/satvat-navid" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://satvat.pro" target="_blank" rel="noopener">satvat.pro</a><br>
+<button class="btn" data-go="0">↑ Restart the journey</button></section>
+</main>
+<div id="track"></div>
+
+<script type="module" src="/src/main.ts"></script></body></html>
