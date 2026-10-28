@@ -131,7 +131,7 @@ layerN.forEach((l,i)=>l.forEach((n,j)=>{n.material.emissiveIntensity=.2+act[i][j
 layerN[0].forEach((n,j)=>{mark(n,'Input neuron · click to toggle');n.userData.onClick=()=>{act[0][j]=act[0][j]?0:1;toast('Forward pass → output neuron '+run()+' fires')}});run();
 
 // ---- Projector screens: 3D frame + beam; iframe is HTML placed from the projected corners ----
-const SC=[['https://sn.satvat.pro','Bare-Metal Linux Home Server'],['https://ann.satvat.pro','Digit Scanner'],['https://chat.satvat.pro','AKGEC Bot']];
+const SC=[['https://y.satvat.pro','Bare-Metal Linux Home Server'],['https://cv.satvat.pro','Digit Scanner'],['https://chat.satvat.pro','AKGEC Bot']];
 const scrG=keep(new THREE.BoxGeometry(8.5,5,.25)),scrM=mat(0x0d1a22,.15),glowG=keep(new THREE.PlaneGeometry(8,4.5)),glowM=mat(0x0e4a52,.6),pjG=keep(new THREE.BoxGeometry(1,.4,.8)),pjM=mat(0x13303a,.3);
 const screens=PZ.map(z=>{const g=new THREE.Group();g.position.set(8.7,1,z-11);g.rotation.y=-Math.PI/2;g.add(new THREE.Mesh(scrG,scrM));const gl=new THREE.Mesh(glowG,glowM);gl.position.z=.14;g.add(gl);scene.add(g);
 const P=V(2.5,4.2,z-11),d=g.position.clone().sub(P),L=d.length(),beam=new THREE.Mesh(keep(new THREE.ConeGeometry(2.6,L,24,1,true)),keep(new THREE.MeshBasicMaterial({color:A,transparent:true,opacity:.06,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending})));
