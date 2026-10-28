@@ -117,8 +117,8 @@ export default function Home() {
             </div>
             {/* Quote Box */}
             <div className="relative pl-6 border-l-2 border-accent-purple/40 italic text-text-secondary font-body py-2">
-              <span className="absolute -left-3 top-0 text-accent-purple text-4xl leading-none opacity-50 font-serif">"</span>
-              I don't just train models. I build systems that work in the real world.
+              <span className="absolute -left-3 top-0 text-accent-purple text-4xl leading-none opacity-50 font-serif">&quot;</span>
+              I don&apos;t just train models. I build systems that work in the real world.
             </div>
           </div>
         </div>

@@ -45,7 +45,7 @@ export default function About() {
                     <span className="text-accent-cyan">cat about.txt</span>
                   </div>
                   <div className="text-text-secondary leading-relaxed space-y-4 text-xs sm:text-sm">
-                    <p>"I'm an Artificial Intelligence Engineering student focused on building end-to-end AI systems — not just models, but complete products."</p>
+                    <p>&quot;I&apos;m an Artificial Intelligence Engineering student focused on building end-to-end AI systems — not just models, but complete products.&quot;</p>
                     <div className="pt-2">
                       <p><span className="text-accent-purple">Current_Focus:</span> Real-world users (incl. no internet)</p>
                       <p><span className="text-accent-purple">Status:</span> System Stable / Collaborating</p>

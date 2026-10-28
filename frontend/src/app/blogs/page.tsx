@@ -134,7 +134,7 @@ export default function Blogs() {
             <span className="text-text-secondary">:</span>
             <span className="text-secondary">~/blog</span>
             <span className="text-text-secondary">$</span>
-            <span className="text-white">grep -r "latency" .</span>
+            <span className="text-white">grep -r &quot;latency&quot; .</span>
           </div>
           <div className="text-text-secondary/60 leading-relaxed italic space-y-1">
             <div className="flex gap-2">
