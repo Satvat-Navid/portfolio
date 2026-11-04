@@ -6,7 +6,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 window.gsap=gsap;
 (()=>{
 const $=s=>document.querySelector(s),root=document.documentElement;
-const panels=[...document.querySelectorAll('.panel')],links=[...document.querySelectorAll('[data-go]')];
+const panels=[...document.querySelectorAll('.panel')],links=[...document.querySelectorAll('[data-go]')],navLinks=[...document.querySelectorAll('nav .links a[data-go]')];
 // Camera stops: one Z per section; camera rests 10 units in front of each.
 const V=(x,y,z)=>new THREE.Vector3(x,y,z),PZ=[-98,-126,-154],SCR=[4,6,8];
 // Camera path: stops[] are rest poses; curves[i] replaces the straight run stops[i]->stops[i+1] with a bespoke zoom route.
@@ -22,7 +22,7 @@ addStop(V(0,0,-178));addStop(V(0,0,-212));addStop(V(0,0,-248));
 const N=stops.length-1,PI=[0,1,2,3,-1,4,-1,5,-1,6,7,8];
 // Timeline in SECONDS: HOLD[i] = rest at stop i, MOVE[i] = travel i->i+1. Scroll length is proportional to time (PXS px/s),
 // so pacing is uniform and autopilot is just a constant-speed scroll that always lands exactly on each rest pose.
-const HOLD=[3,6,7,6,9,6,9,6,9,6,7,4],MOVE=[3,3.5,4,7,4,7,4,7,4,3.5,4],PXS=110,TL=[];let TOT=0;
+const HOLD=[4,4,4,4,4,4,4,4,4,4,4,4],MOVE=[3,3.5,4,7,4,7,4,7,4,3.5,4],PXS=150,TL=[];let TOT=0;
 for(let i=0;i<=N;i++){TL.push(TOT);TOT+=HOLD[i]+(i<N?MOVE[i]:0)}
 const camAt=c=>{const i=Math.min(N-1,Math.floor(c)),t=Math.min(1,c-i),cu=curves[i],a=stops[i],b=stops[i+1];return cu?[cu.a.getPoint(t),cu.b.getPoint(t)]:[a.p.clone().lerp(b.p,t),a.l.clone().lerp(b.l,t)]};
 const A=0x00f5ff,B=0xa78bfa,G=0x22ff88;
@@ -52,11 +52,11 @@ scene.add(new THREE.Points(g,keep(new THREE.PointsMaterial({size:.14,color:0xe6e
 const hero=new THREE.Group(),halo=new THREE.Group(),cBr=new THREE.Color(0xffffff),cDim=new THREE.Color(0xaab4bd);
 halo.add(mesh(new THREE.IcosahedronGeometry(3.6,1),wire(A,.3)));const ring=mesh(new THREE.TorusGeometry(3.5,.03,8,120),mat(B,1));ring.rotation.x=1.15;halo.add(ring);hero.add(halo);
 // ID-card portrait (as on satvat.pro): photo + corner brackets + scan line
-const tex=keep(new THREE.TextureLoader().load('./mypic.jpg')),portrait=mesh(new THREE.PlaneGeometry(2.56,3.04),keep(new THREE.MeshBasicMaterial({map:tex,color:0xaab4bd})));hero.add(portrait);
-const bp=[];[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([sx,sy])=>{const x=sx*1.38,y=sy*1.64;bp.push(x,y,.02,x-sx*.5,y,.02,x,y,.02,x,y-sy*.5,.02)});
+const tex=keep(new THREE.TextureLoader().load('./mypic.jpg')),portrait=mesh(new THREE.PlaneGeometry(2.5*1.5,3*1.5),keep(new THREE.MeshBasicMaterial({map:tex,color:0xaab4bd})));hero.add(portrait);
+const bp=[];[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([sx,sy])=>{const x=sx*1.85,y=sy*2.25;bp.push(x,y,.02,x-sx*.5,y,.02,x,y,.02,x,y-sy*.5,.02)});
 const bg2=keep(new THREE.BufferGeometry());bg2.setAttribute('position',new THREE.Float32BufferAttribute(bp,3));hero.add(new THREE.LineSegments(bg2,keep(new THREE.LineBasicMaterial({color:A}))));
 const scan=new THREE.Mesh(keep(new THREE.PlaneGeometry(2.56,.06)),keep(new THREE.MeshBasicMaterial({color:A,transparent:true,opacity:.55,blending:THREE.AdditiveBlending,depthWrite:false})));scan.position.z=.03;hero.add(scan);
-place(hero,-4,0,0);mark(hero,'SCANNING_ID: 0x55F2A · GEN_AI_SPECIALIST_V4.0');hero.userData.hv=1.05;
+place(hero,-4,0,0);mark(hero,'SCANNING_ID');hero.userData.hv=1.05;
 const SN=low?70:130,sd=[];for(let i=0;i<SN;i++)sd.push({a:Math.random()*6.283,r:3.8+Math.random()*2.8,z:(Math.random()-.5)*7,s:.5+Math.random()*1.1,x:Math.random()});
 const shards=new THREE.InstancedMesh(keep(new THREE.TetrahedronGeometry(.45)),mat(0x8ff9ff,.25),SN);shards.frustumCulled=false;scene.add(shards);
 const dm=new THREE.Object3D();
@@ -119,8 +119,14 @@ links.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();goTo(+a.datas
 // Pointer + hover
 const tip=$('#tip'),ray=new THREE.Raycaster(),ptr=new THREE.Vector2(),mp={x:0,y:0},wv=new THREE.Vector3();let hov=null,moved=false;
 addEventListener('pointermove',e=>{mp.x=e.clientX/root.clientWidth*2-1;mp.y=-(e.clientY/root.clientHeight*2-1);ptr.set(mp.x,mp.y);moved=true;tip.style.transform=`translate(${e.clientX+14}px,${e.clientY+14}px)`});
-const setPanels=c=>panels.forEach((p,k)=>{const i=PI.indexOf(k),o=Math.max(0,Math.min(1,1-(Math.abs(c-i)-.12)/.25));
+const setPanels=c=>{panels.forEach((p,k)=>{const i=PI.indexOf(k),o=Math.max(0,Math.min(1,1-(Math.abs(c-i)-.12)/.25));
 if(Math.abs(o-(p._o??-1))>.01){p._o=o;p.style.opacity=o;p.style.visibility=o<.04?'hidden':'visible';p.style.setProperty('--d',(1-o)*30+'px')}});
+const activeGo=c<.5?0:c<1.5?1:c<2.5?2:c<9.5?3:c<10.5?10:11;
+navLinks.forEach(a=>a.classList.toggle('hot',+a.dataset.go===activeGo))};
+const updatePanelScroll=p=>{const overflow=p.scrollHeight>p.clientHeight+1;p.classList.toggle('has-overflow',overflow);p.classList.toggle('has-scrolled',p.scrollTop>2)};
+panels.forEach(p=>{let scrollTimer;p.addEventListener('scroll',()=>{updatePanelScroll(p);if(p.scrollHeight>p.clientHeight+1){p.classList.add('is-scrolling');clearTimeout(scrollTimer);scrollTimer=setTimeout(()=>p.classList.remove('is-scrolling'),800)}},{passive:true});updatePanelScroll(p)});
+const syncPanelScroll=()=>panels.forEach(updatePanelScroll);
+addEventListener('resize',syncPanelScroll);document.fonts.ready.then(syncPanelScroll);
 
 const clock=new THREE.Clock();let prev=0,first=true,orbT=0,spinT=0,curScr=-1,engaged=false;
 const sway={x:0,y:0},fx={smash:0,spin:1,flash:0,orb:1,wave:0};

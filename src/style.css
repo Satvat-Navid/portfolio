@@ -28,7 +28,8 @@ p{margin:.5em 0}ul{padding-left:1.1em;margin:.4em 0}
 .fx #load{display:grid;place-items:center;position:fixed;inset:0;background:var(--bg);z-index:20;letter-spacing:.3em;text-transform:uppercase;color:var(--a);transition:opacity .6s}
 #load.out{opacity:0}
 @media(max-width:760px){nav a{font-size:11px}.fx nav{justify-content:center}
-.fx .panel{left:4vw;right:4vw;width:auto;top:auto;bottom:calc(3vh + env(safe-area-inset-bottom,0px));max-height:48vh;padding:18px;transform:translateY(var(--d,0px))}}
+.fx .panel{left:4vw;right:4vw;width:auto;top:auto;bottom:calc(3vh + env(safe-area-inset-bottom,0px));max-height:48vh;padding:18px;transform:translateY(var(--d,0px))}
+.fx .panel.has-overflow{padding-bottom:44px}}
 
 #hud,#toast,#screens,#screenbar{display:none}
 .fx #hud{display:flex;align-items:center;gap:12px;position:fixed;left:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:6;font-size:13px;color:var(--mute)}
@@ -49,12 +50,24 @@ body{font-family:Inter,ui-sans-serif,system-ui,sans-serif;background:var(--bg)}
 h1,h2,h3,.stat b,.tl b{font-family:"Space Grotesk",Inter,sans-serif}
 nav a,.eye,.btn,#hud,#toast,#screenbar,#tip,.chrome span,.tl small,label,.term,.role,.m,.pill,.stat small,.cue,#load{font-family:"JetBrains Mono",ui-monospace,monospace}
 nav .brand{color:var(--gr);font-weight:500;letter-spacing:-.02em;text-transform:none;font-size:14px}
+nav .brand .brand-name{color:var(--cy)}
+nav .brand .brand-portfolio{color:var(--pu)}
 nav .links{display:flex;gap:6px 22px;flex-wrap:wrap}
 nav a{font-size:12px;font-weight:700;color:var(--mute);letter-spacing:.04em}nav a.hot{color:var(--cy)}nav .btn{margin:0;padding:6px 16px;color:var(--bg)}
 .fx nav{align-items:center;background:rgba(5,7,13,.6);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,.1)}
 .panel{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:16px;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);transition:border-color .4s,box-shadow .4s}
 .panel:hover{border-color:rgba(0,245,255,.3);box-shadow:0 0 40px rgba(0,245,255,.1)}
 .fx .panel{width:min(470px,40vw)}
+.fx .panel.has-overflow{padding-bottom:48px}
+.fx .panel.has-overflow:not(.has-scrolled)::after{content:"↓";position:absolute;z-index:1;right:0;bottom:0;left:0;height:38px;display:flex;align-items:center;justify-content:center;pointer-events:none;background:linear-gradient(transparent,rgba(5,7,13,.96) 70%);color:var(--cy);font:700 22px "JetBrains Mono",ui-monospace,monospace;animation:scroll-hint 500ms ease-in-out infinite alternate}
+@keyframes scroll-hint{to{transform:translateY(6px)}}
+.fx .panel{overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none;scrollbar-color:var(--cy) rgba(255,255,255,.06)}
+.fx .panel.is-scrolling{scrollbar-width:thin}
+.fx .panel::-webkit-scrollbar{width:0}
+.fx .panel.is-scrolling::-webkit-scrollbar{width:7px}
+.fx .panel.is-scrolling::-webkit-scrollbar-track{background:rgba(255,255,255,.06);border-radius:8px}
+.fx .panel.is-scrolling::-webkit-scrollbar-thumb{background:var(--cy);border-radius:8px}
+.fx .panel.is-scrolling::-webkit-scrollbar-thumb:hover{background:var(--pu)}
 .chrome{display:flex;align-items:center;gap:7px;margin:-6px 0 14px}.chrome i{width:11px;height:11px;border-radius:50%;background:rgba(239,68,68,.4)}.chrome i:nth-child(2){background:rgba(34,255,136,.4)}.chrome i:nth-child(3){background:rgba(0,245,255,.4)}
 .chrome span{margin-left:8px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(154,164,178,.7)}
 .eye{color:var(--pu);font-size:11px;letter-spacing:.2em}
@@ -78,6 +91,7 @@ nav a{font-size:12px;font-weight:700;color:var(--mute);letter-spacing:.04em}nav 
 .grp{display:flex;flex-wrap:wrap;gap:6px}.chip{padding:3px 10px;border:1px solid rgba(255,255,255,.08);border-radius:8px;background:rgba(255,255,255,.04);font-size:12px}
 form label{display:block;margin-top:8px;font-size:11px;color:var(--mute)}form label span{color:var(--gr)}
 form input,form textarea{width:100%;margin-top:4px;padding:7px 10px;color:var(--ink);background:rgba(11,15,25,.9);border:1px solid rgba(255,255,255,.1);border-radius:8px;font:13px "JetBrains Mono",monospace}
+form textarea{resize:vertical;max-width:100%}
 form input:focus,form textarea:focus{outline:2px solid var(--cy);border-color:transparent}form .btn{margin:10px 8px 8px 0}
 .bg-grid{display:none}.fx .bg-grid{display:block;position:fixed;inset:-20px;pointer-events:none;z-index:1;background-size:50px 50px;background-image:linear-gradient(to right,rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.02) 1px,transparent 1px)}
 .fx #load{color:var(--cy);letter-spacing:.2em}
