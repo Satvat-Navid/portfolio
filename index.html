@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Satvat Navid</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head><body>
+<div class="bg-grid" aria-hidden="true"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="load">Booting ARCHITECT_OS…</div><div id="tip"></div>
+<div id="hud"><button class="btn" id="autoBtn" aria-pressed="false">▶ Autopilot</button></div>
+<button id="fsBtn" class="btn" type="button">⛶ Fullscreen</button>
+<div id="toast" role="status" aria-live="polite"></div><div id="screens"></div>
+<div id="screenbar"><span id="barUrl"></span><a class="btn" id="barOpen" target="_blank" rel="noopener">Open ↗</a><button class="btn" id="barPlay" type="button">Interact</button></div>
+<nav aria-label="Sections"><a class="brand" href="#home" data-go="0"><span class="brand-name">SATVAT</span><span class="brand-portfolio">@Portfolio:~$</span></a>
+<span class="links"><a href="#home" data-go="0" aria-label="Home"><span class="nav-full">&gt; home</span><span class="nav-short" aria-hidden="true">HM</span></a><a href="#about" data-go="1" aria-label="About"><span class="nav-full">&gt; about</span><span class="nav-short" aria-hidden="true">ABT</span></a><a href="#skills" data-go="2" aria-label="Skills"><span class="nav-full">&gt; skills</span><span class="nav-short" aria-hidden="true">SKL</span></a><a href="#p1" data-go="3" aria-label="Projects"><span class="nav-full">&gt; projects</span><span class="nav-short" aria-hidden="true">PRJ</span></a><a href="#experience" data-go="10" aria-label="Journey"><span class="nav-full">&gt; journey</span><span class="nav-short" aria-hidden="true">JNY</span></a><a href="#contact" data-go="11" aria-label="Contact"><span class="nav-full">&gt; contact</span><span class="nav-short" aria-hidden="true">CNT</span></a></span>
+<a class="btn pri" href="resume.pdf">Resume</a></nav>
+<main>
+<section class="panel" id="home"><div class="chrome"><i></i><i></i><i></i><span>~/home</span></div><span class="pill">STATUS: ACTIVE_ARCHITECT</span>
+<h1><span class="typing">Satvat Navid</span></h1>
+<p class="role">AI Engineer • Systems Builder • Generative AI Developer</p>
+<p>I design and deploy real-world AI systems — from neural networks built from scratch to production-grade RAG pipelines and voice-first AI platforms.</p>
+<div class="stats"><div class="stat"><small>Accuracy</small><b>99.7%</b></div><div class="stat"><small>Latency</small><b>&lt;800ms</b></div><div class="stat p"><small>Deployment</small><b>PROD READY</b></div></div>
+<a class="btn pri" href="#p1" data-go="3">View Projects →</a><a class="btn" href="#contact" data-go="11">Contact</a>
+<p class="quote">“I don’t just train models. I build systems that work in the real world.”</p>
+<p class="term"><span class="p">satvat@ai:~$</span> whoami<br><span class="m">AI Engineer | Systems Architect | Builder</span></p>
+<span class="cue">scroll ↓ · or let autopilot drive</span></section>
+
+<section class="panel" id="about"><div class="chrome"><i></i><i></i><i></i><span>~/about.txt</span></div><div class="eye">Section: 02</div><h2>Technical <span class="holo">Architect.</span></h2>
+<p class="term"><span class="p">$</span> cat about.txt</p>
+<p>“I’m an Artificial Intelligence Engineering student focused on building end-to-end AI systems — not just models, but complete products.”</p>
+<p class="m">B.Tech CSE (AI &amp; ML), Ajay Kumar Garg Engineering College — expected May 2027.</p>
+<p class="term"><span class="p">Current_Focus:</span> Real-world users (incl. no internet)<br><span class="p">Status:</span> System Stable / Collaborating<br><span class="p">Intersections:</span> DL, Backend, Infra_Deploy</p>
+<div class="grp"><span class="chip">System Architect</span><span class="chip">Distributed Specialist</span></div></section>
+
+<section class="panel" id="skills"><div class="chrome"><i></i><i></i><i></i><span>~/skills</span></div><div class="eye">02 · Skills — click the orbiting nodes to collect them</div><h2>Four orbits of tooling</h2>
+<h3>Languages_&amp;_Frameworks</h3><div class="grp"><span class="chip">Python (FastAPI, NumPy, Pandas)</span><span class="chip">SQL</span><span class="chip">C++</span><span class="chip">Bash</span></div>
+<h3>AI_/_ML_Nodes</h3><div class="grp"><span class="chip">Neural Networks</span><span class="chip">RAG Pipelines</span><span class="chip">LangChain</span><span class="chip">Pinecone</span><span class="chip">Groq LPU</span><span class="chip">Agentic workflows</span></div>
+<h3>Deep_Learning</h3><div class="grp"><span class="chip">TensorFlow</span><span class="chip">Keras</span><span class="chip">Computer Vision</span><span class="chip">NLP</span></div>
+<h3>Infra_&amp;_Tools</h3><div class="grp"><span class="chip">Linux</span><span class="chip">Docker</span><span class="chip">Nginx</span><span class="chip">Cloudflare Tunnels</span><span class="chip">Asterisk (VoIP)</span><span class="chip">Redis</span></div></section>
+<section class="panel" id="p1"><div class="chrome"><i></i><i></i><i></i><span>~/projects/01</span></div><div class="eye">03 · Project 01 · Aug – Dec 2025</div><h2>Linux AI Server</h2><p>Bare-metal AI infrastructure on a headless Ubuntu server (Intel Atom, 2 GB RAM). Bypassed CGNAT with Cloudflare Tunnels and IPv6 DDNS; health checks and DNS updates automated with Bash + Cron.</p><p class="m">SERVICES: 3_LIVE · ENV: Ubuntu/Debian</p><div class="tags"><span>Linux</span><span>Nginx</span><span>DevOps</span><span>Bash</span></div><a class="btn pri" href="https://sn.satvat.pro" target="_blank" rel="noopener">Server Status ↗</a><a class="btn" href="https://github.com/Satvat-Navid" target="_blank" rel="noopener">Code</a></section>
+<section class="panel" id="p2"><div class="chrome"><i></i><i></i><i></i><span>~/projects/02</span></div><div class="eye">03 · Project 02 · Sep – Nov 2025</div><h2>Digit Scanner</h2><p>A custom neural network built from scratch with NumPy — vectorized backpropagation, He init and Leaky ReLU in a [784, 128, 64, 10] net: 99.77% train / 97.61% test accuracy on MNIST, served by FastAPI.</p><p class="m">ACCURACY: 99.77% · ENGINE: NumPy-Native</p><div class="tags"><span>NumPy</span><span>Deep Learning</span><span>FastAPI</span></div><a class="btn pri" href="https://ann.satvat.pro" target="_blank" rel="noopener">View Matrix ↗</a><a class="btn" href="https://github.com/Satvat-Navid/ANN" target="_blank" rel="noopener">Code</a></section>
+<section class="panel" id="p3"><div class="chrome"><i></i><i></i><i></i><span>~/projects/03</span></div><div class="eye">03 · Project 03 · Jun – Jul 2025</div><h2>AKGEC Bot</h2><p>Production-grade RAG chatbot over unstructured college documents. Hallucinations cut from 40% to &lt;10% with a ReAct agent + memory; Groq brought time-to-first-token from 2 s to 800 ms.</p><p class="m">TTFT: 800ms · ACCURACY_GAIN: +30%</p><div class="tags"><span>FastAPI</span><span>LangChain</span><span>Vector DB</span></div><a class="btn pri" href="https://chat.satvat.pro" target="_blank" rel="noopener">Launch Proto ↗</a><a class="btn" href="https://github.com/Satvat-Navid/AKGEC-chatbot" target="_blank" rel="noopener">Code</a></section>
+<section class="panel" id="p4"><div class="chrome"><i></i><i></i><i></i><span>~/projects/04</span></div><div class="eye">03 · Project 04 · 2025</div><h2>Gyan-Dhwani</h2><p>Voice-first AI telephony that connects rural users with no internet through ordinary phone calls. 2–4 s round-trip latency; secured 2nd place at the Anveshana competition.</p><p class="m">LATENCY: 2.0–4.0s · DEPLOY_MODE: Asterisk/VoIP</p><div class="tags"><span>Python</span><span>VoIP</span><span>STT</span></div><a class="btn" href="https://github.com/Satvat-Navid/AIonCall" target="_blank" rel="noopener">Code</a></section>
+
+<section class="panel" id="experience"><div class="chrome"><i></i><i></i><i></i><span>~/journey.log</span></div><div class="eye">04 · History_Log</div><h2>My Journey</h2>
+<h3>AI Intern — NoCapCode · Feb 2026 – Present</h3><p>Built a RAG chatbot for a service-based architecture; added local Redis caching to speed up retrieval.</p>
+<h3>Head, ML Centre of Excellence — AKGEC</h3><p>Mentored 50+ students through GenAI and Data Science workshops.</p>
+<ol class="tl"><li><small>2024 · System Initialized</small><b>Foundations</b></li><li><small>Late 2024 · Model_v1.0_Trained</small><b>Deep Learning from Scratch</b></li><li><small>Mid 2025 · Context_Aware_Agent</small><b>Generative AI Systems</b></li><li><small>Late 2025 · Societal_Impact_Node</small><b>Real-World Impact</b></li><li><small>2025 – Present · Infra_Ops_Active</small><b>Systems &amp; Infrastructure</b></li><li class="now"><small>2026 (current) · Executing_Main()</small><b>Scalable GenAI</b></li></ol>
+<p class="m">🥈 2nd place, Anveshana Science &amp; Engineering Competition (Feb 2026) · 📜 Data Science &amp; ML Bootcamp, Udemy (Dec 2025)</p></section>
+
+<section class="panel" id="contact"><div class="chrome"><i></i><i></i><i></i><span>bash — contact.sh</span></div><div class="eye">Communication_Interface</div><h2>Establish Connection</h2>
+<p>Ready to initiate collaboration or technical discourse? Drop a packet below to reach my local terminal.</p>
+<form action="mailto:satvatnavid@gmail.com" method="post" enctype="text/plain">
+<label><span>&gt;</span> input_user_identity<input name="name" type="text" placeholder="Your Name" required></label>
+<label><span>&gt;</span> input_return_address<input name="email" type="email" placeholder="email@domain.com" required></label>
+<label><span>&gt;</span> input_data_payload<textarea name="message" rows="3" placeholder="System message details..." required></textarea></label>
+<button class="btn pri" type="submit">&gt; send_message</button></form>
+<a class="btn" href="https://github.com/Satvat-Navid" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://linkedin.com/in/satvat-navid" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="mailto:satvatnavid@gmail.com">Email</a><button class="btn" data-go="0" type="button">↑ Restart</button>
+<p class="m">SYSTEM_STATUS: READY // UPTIME: 99.9% // © SATVAT NAVID // KERNEL: V2.4.0-LUMINESCENT</p></section>
+</main>
+<div id="track"></div>
+<script type="module" src="/src/main.ts"></script></body></html>
