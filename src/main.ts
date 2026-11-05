@@ -22,7 +22,7 @@ addStop(V(0,0,-178));addStop(V(0,0,-212));addStop(V(0,0,-248));
 const N=stops.length-1,PI=[0,1,2,3,-1,4,-1,5,-1,6,7,8];
 // Timeline in SECONDS: HOLD[i] = rest at stop i, MOVE[i] = travel i->i+1. Scroll length is proportional to time (PXS px/s),
 // so pacing is uniform and autopilot is just a constant-speed scroll that always lands exactly on each rest pose.
-const HOLD=[4,4,4,4,4,4,4,4,4,4,4,4],MOVE=[3,3.5,4,7,4,7,4,7,4,3.5,4],PXS=150,TL=[];let TOT=0;
+const HOLD=[4,4,4,4,4,4,4,4,4,4,4,4],MOVE=[3,3.5,4,7,4,7,4,7,4,3.5,4],PXS=200,TL=[];let TOT=0;
 for(let i=0;i<=N;i++){TL.push(TOT);TOT+=HOLD[i]+(i<N?MOVE[i]:0)}
 const camAt=c=>{const i=Math.min(N-1,Math.floor(c)),t=Math.min(1,c-i),cu=curves[i],a=stops[i],b=stops[i+1];return cu?[cu.a.getPoint(t),cu.b.getPoint(t)]:[a.p.clone().lerp(b.p,t),a.l.clone().lerp(b.l,t)]};
 const A=0x00f5ff,B=0xa78bfa,G=0x22ff88;
@@ -52,10 +52,10 @@ scene.add(new THREE.Points(g,keep(new THREE.PointsMaterial({size:.14,color:0xe6e
 const hero=new THREE.Group(),halo=new THREE.Group(),cBr=new THREE.Color(0xffffff),cDim=new THREE.Color(0xaab4bd);
 halo.add(mesh(new THREE.IcosahedronGeometry(3.6,1),wire(A,.3)));const ring=mesh(new THREE.TorusGeometry(3.5,.03,8,120),mat(B,1));ring.rotation.x=1.15;halo.add(ring);hero.add(halo);
 // ID-card portrait (as on satvat.pro): photo + corner brackets + scan line
-const tex=keep(new THREE.TextureLoader().load('./mypic.jpg')),portrait=mesh(new THREE.PlaneGeometry(2.5*1.5,3*1.5),keep(new THREE.MeshBasicMaterial({map:tex,color:0xaab4bd})));hero.add(portrait);
+const portraitFrame=new THREE.Group(),tex=keep(new THREE.TextureLoader().load('./mypic.jpg')),portrait=mesh(new THREE.PlaneGeometry(2.5*1.5,3*1.5),keep(new THREE.MeshBasicMaterial({map:tex,color:0xaab4bd})));portraitFrame.add(portrait);
 const bp=[];[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([sx,sy])=>{const x=sx*1.85,y=sy*2.25;bp.push(x,y,.02,x-sx*.5,y,.02,x,y,.02,x,y-sy*.5,.02)});
-const bg2=keep(new THREE.BufferGeometry());bg2.setAttribute('position',new THREE.Float32BufferAttribute(bp,3));hero.add(new THREE.LineSegments(bg2,keep(new THREE.LineBasicMaterial({color:A}))));
-const scan=new THREE.Mesh(keep(new THREE.PlaneGeometry(2.56,.06)),keep(new THREE.MeshBasicMaterial({color:A,transparent:true,opacity:.55,blending:THREE.AdditiveBlending,depthWrite:false})));scan.position.z=.03;hero.add(scan);
+const bg2=keep(new THREE.BufferGeometry());bg2.setAttribute('position',new THREE.Float32BufferAttribute(bp,3));portraitFrame.add(new THREE.LineSegments(bg2,keep(new THREE.LineBasicMaterial({color:A}))));
+const scan=new THREE.Mesh(keep(new THREE.PlaneGeometry(2.56,.06)),keep(new THREE.MeshBasicMaterial({color:A,transparent:true,opacity:.55,blending:THREE.AdditiveBlending,depthWrite:false})));scan.position.z=.03;portraitFrame.add(scan);hero.add(portraitFrame);
 place(hero,-4,0,0);mark(hero,'SCANNING_ID');hero.userData.hv=1.05;
 const SN=low?70:130,sd=[];for(let i=0;i<SN;i++)sd.push({a:Math.random()*6.283,r:3.8+Math.random()*2.8,z:(Math.random()-.5)*7,s:.5+Math.random()*1.1,x:Math.random()});
 const shards=new THREE.InstancedMesh(keep(new THREE.TetrahedronGeometry(.45)),mat(0x8ff9ff,.25),SN);shards.frustumCulled=false;scene.add(shards);
@@ -136,10 +136,10 @@ addEventListener('pointerdown',setPtr);addEventListener('pointermove',e=>{const 
 addEventListener('click',e=>{if(e.target.closest('.panel,nav,#hud,#screenbar,#screens'))return;setPtr(e);const o=hit();o&&o.userData.onClick&&o.userData.onClick(o)});
 
 // ---- Playables ----
-const toastEl=$('#toast'),scoreEl=$('#score');let tt;
+const toastEl=$('#toast');let tt;
 const toast=m=>{toastEl.textContent=m;toastEl.style.opacity=1;clearTimeout(tt);tt=setTimeout(()=>toastEl.style.opacity=0,2400)};
-let got=0;scoreEl.textContent='Skills collected 0/'+nodes.length;
-nodes.forEach(m=>{m.userData.onClick=()=>{const u=m.userData;if(u.done)return;u.done=true;u.k=1.6;m.material.emissiveIntensity=2.4;scoreEl.textContent=`Skills collected ${++got}/${nodes.length}`;toast('+ '+u.label.split(': ')[1]);
+let got=0;
+nodes.forEach(m=>{m.userData.onClick=()=>{const u=m.userData;if(u.done)return;u.done=true;u.k=1.6;m.material.emissiveIntensity=2.4;got++;toast('+ '+u.label.split(': ')[1]);
 if(got===nodes.length){toast('Full stack unlocked! 🎉');gsap.fromTo(fx,{orb:1},{orb:10,duration:.8,yoyo:true,repeat:1})}}});
 hero.userData.onClick=()=>{toast('💥 Shatter!');gsap.fromTo(fx,{smash:0},{smash:.9,duration:.6,ease:'power2.out',yoyo:true,repeat:1})};
 knot.userData.onClick=()=>toast('Head of ML Centre of Excellence · 50+ students mentored');
@@ -174,14 +174,18 @@ $('#barPlay').onclick=()=>setEng(!engaged);addEventListener('keydown',e=>{if(e.k
 const hudUpdate=c=>{const cs=SCR.findIndex(j=>Math.abs(c-j)<.15);if(cs===curScr)return;curScr=cs;bar.classList.toggle('on',cs>=0);if(cs>=0){$('#barUrl').textContent=SC[cs][0].slice(8);$('#barOpen').href=SC[cs][0]}else if(engaged)setEng(false)};
 
 // ---- Autopilot: scrolls through every stop, dwells, pauses on any user input ----
-const auto={tw:null,tm:null,on:false,y:{v:0}},aBtn=$('#autoBtn'),maxY=()=>root.scrollHeight-root.clientHeight;
-const stopAuto=()=>{auto.on=false;auto.tw&&auto.tw.kill();clearTimeout(auto.tm);aBtn.textContent='▶ Autopilot';aBtn.setAttribute('aria-pressed','false')};
+const auto={tw:null,tm:null,on:false,y:{v:0},hoverPaused:false,hoverResume:false},aBtn=$('#autoBtn'),maxY=()=>root.scrollHeight-root.clientHeight;
+const stopAuto=(clearHoverPause=true)=>{if(clearHoverPause){auto.hoverPaused=false;auto.hoverResume=false}auto.on=false;auto.tw&&auto.tw.kill();clearTimeout(auto.tm);aBtn.textContent='▶ Autopilot';aBtn.setAttribute('aria-pressed','false')};
 const pps=()=>maxY()/TOT;
 const startAuto=()=>{auto.on=true;aBtn.textContent='❚❚ Autopilot';aBtn.setAttribute('aria-pressed','true');
 const run=()=>{auto.y.v=scrollY;auto.tw=gsap.to(auto.y,{v:maxY(),duration:Math.max(.1,(maxY()-scrollY)/pps()),ease:'none',onUpdate:()=>scrollTo(0,auto.y.v),onComplete:stopAuto})};
 if(maxY()-scrollY<5){auto.y.v=scrollY;auto.tw=gsap.to(auto.y,{v:0,duration:3,ease:'power2.inOut',onUpdate:()=>scrollTo(0,auto.y.v),onComplete:run})}else run()};
 const goTo=i=>{stopAuto();scrollTo({top:stopY(i)*maxY(),behavior:'smooth'})};
 aBtn.onclick=()=>auto.on?stopAuto():startAuto();
+panels.forEach(p=>{
+p.addEventListener('pointerenter',()=>{if(!auto.hoverPaused){auto.hoverPaused=true;auto.hoverResume=auto.on}stopAuto(false)});
+p.addEventListener('pointerleave',e=>{if(e.relatedTarget?.closest('.panel'))return;const resume=auto.hoverResume;auto.hoverPaused=false;auto.hoverResume=false;if(resume)startAuto()});
+});
 ['wheel','touchstart'].forEach(ev=>addEventListener(ev,stopAuto,{passive:true}));addEventListener('keydown',e=>{if(/^(Arrow|Page|Home|End| )/.test(e.key))stopAuto()});
 
 // ---- Fullscreen toggle (corner button) ----
@@ -196,7 +200,10 @@ const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime,c=warp(st.p),[pp,ll]
 let w=0;SCR.forEach(j=>w=Math.max(w,Math.max(0,Math.min(1,1-(Math.abs(c-j)-.1)/.4))));sw=w;applyOff();
 cam.fov+=(60+Math.min(14,Math.abs(c-prev)/Math.max(dt,.001)*20)-cam.fov)*.08;cam.updateProjectionMatrix();prev=c;
 sway.x+=(mp.x*.4-sway.x)*.05;sway.y+=(mp.y*.25-sway.y)*.05;
-cam.position.set(pp.x+sway.x*(1-w),pp.y+sway.y*(1-w),pp.z);cam.lookAt(ll);cam.updateMatrixWorld();const z=pp.z;
+const homeT=Math.max(0,Math.min(1,c/.7)),mobileHome=root.clientWidth<=560?1-homeT*homeT*(3-2*homeT):0;
+cam.position.set(pp.x-4*mobileHome+sway.x*(1-w),pp.y+sway.y*(1-w),pp.z+17*mobileHome);
+cam.lookAt(ll.x-4*mobileHome,ll.y,ll.z+10*mobileHome);cam.updateMatrixWorld();const z=pp.z;
+portraitFrame.position.set(0,0,.7*mobileHome);
 key.position.set(pp.x-2,pp.y+2,z-3);warm.position.set(pp.x+5,pp.y+3,z-14);
 const k0=Math.min(1,c/.3),k=Math.max(k0*k0*(3-2*k0),fx.smash);shatter(k);
 hero.rotation.y=Math.sin(t*.4)*.2;halo.rotation.y=t*.2;ring.rotation.z=t*.3;scan.position.y=Math.sin(t*1.2)*1.5;knot.rotation.set(t*.15,t*.25,0);
